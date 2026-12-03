@@ -213,7 +213,7 @@ class Category_ListAPIView(ListAPIView):
 
 class Dishes_ListAPIView(ListAPIView):
     queryset = models.Dish.objects.all()
-    serializer_class = serializers.DIshSerializer
+    serializer_class = serializers.DishSerializer
     # permission_classes = [AllowAny]  # Hamma kira oladi 
     # permission_classes = [IsAuthenticated]  # Faqat tizimga kirganlar
     # permission_classes = [IsAdminUser]  # Faqat adminlar uchun
@@ -241,7 +241,7 @@ class Dishes_ListAPIView(ListAPIView):
 class Dish_RetrieveAPIView(RetrieveAPIView):
     permission_classes = [IsAuthenticated]
     queryset = models.Dish.objects.all()
-    serializer_class = serializers.DIshSerializer
+    serializer_class = serializers.DishSerializer
     lookup_field = "pk"
 
 

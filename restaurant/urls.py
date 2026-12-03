@@ -10,6 +10,7 @@ urlpatterns = [
     path("login/", TokenObtainPairView.as_view()),
     path("refresh/", TokenRefreshView.as_view()),
     path("me/", MeView.as_view()),
+    path("category/", views.Category_ListAPIView.as_view()),
     path("orders/", views.OrderListCreateView.as_view()),
     path("orders/<int:pk>/", views.OrderDetailView.as_view()),
     path("orders/<int:pk>/cancel/", views.OrderCancelView.as_view()),

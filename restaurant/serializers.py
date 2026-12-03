@@ -69,7 +69,7 @@ class CategorySerializer(serializers.ModelSerializer):
         model = models.Category
         fields = ("name")
 
-class DIshSerializer(serializers.ModelSerializer):
+class DishSerializer(serializers.ModelSerializer):
     class Meta:
         model = models.Dish
         fields = ("__all__")
