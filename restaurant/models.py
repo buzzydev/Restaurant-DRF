@@ -92,6 +92,7 @@ class Category(models.Model):
 class Dish(models.Model):
     name = models.CharField(max_length=120)
     price = models.IntegerField()
+    Category = models.ForeignKey(Category, on_delete=models.CASCADE)
 
     def __str__(self):
         return self.name
