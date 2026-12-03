@@ -72,7 +72,7 @@ class CategorySerializer(serializers.ModelSerializer):
 class DishSerializer(serializers.ModelSerializer):
     class Meta:
         model = models.Dish
-        fields = ("__all__")
+        fields = "__all__"
 
 class OrderItemSerializer(serializers.ModelSerializer):
     dish_name = serializers.CharField(read_only=True)
