@@ -54,7 +54,8 @@ class VerifyOTPSerializer(serializers.Serializer):
 class MeSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ("id", "username", "email", "full_name")
+        fields = ("id", "username", "email", "full_name", "is_staff")
+        read_only_fields = ("id", "is_staff")
 """
     {
     "title": "",
@@ -67,7 +68,7 @@ class MeSerializer(serializers.ModelSerializer):
 class CategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = models.Category
-        fields = ['name']
+        fields = ['id', 'name']
 
 class DishSerializer(serializers.ModelSerializer):
     class Meta:
@@ -89,8 +90,6 @@ class OrderSerializer(serializers.ModelSerializer):
         model = Order
         fields = ["id", "user", "total_price", "status", "is_paid", "created_at", "items"]
 
-class CardTopupSerializer(serializers.Serializer):
-    amount = serializers.DecimalField(max_digits=12, decimal_places=2, min_value=1)
 
 class CardSerializer(serializers.ModelSerializer):
     masked_number = serializers.SerializerMethodField()
@@ -99,7 +98,7 @@ class CardSerializer(serializers.ModelSerializer):
         model = models.Card
         fields = ["id", "number", "masked_number", "balance"]
 
-    def get_masked_number(self, obj) -> str:
+    def get_masked_number(self, obj):
         return f"**** **** **** {obj.number[-4:]}"
 
 class AdminDishSerializer(serializers.ModelSerializer):

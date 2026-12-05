@@ -202,44 +202,40 @@ class MeView(generics.RetrieveUpdateAPIView):
 class Category_ListAPIView(ListAPIView):
     queryset = models.Category.objects.all()
     serializer_class = serializers.CategorySerializer
-    # permission_classes = [AllowAny]  # Hamma kira oladi 
-    permission_classes = [IsAuthenticated]  # Faqat tizimga kirganlar
-    # permission_classes = [IsAdminUser]  # Faqat adminlar uchun
-    # permission_classes = [IsAuthenticatedOrReadOnly]  # Mehmonlarga faqat ko'rish, ro'yxatdan o'tganlarga to'liq huquq
+    permission_classes = [AllowAny]  # Hamma ko'ra oladi
+    pagination_class = None  # kategoriyalar ro'yxati to'liq qaytsin
 
     def get_queryset(self):
         products = super().get_queryset()
         return products
 
 class Dishes_ListAPIView(ListAPIView):
-    queryset = models.Dish.objects.all()
+    queryset = models.Dish.objects.all().order_by("id")
     serializer_class = serializers.DishSerializer
-    # permission_classes = [AllowAny]  # Hamma kira oladi 
-    # permission_classes = [IsAuthenticated]  # Faqat tizimga kirganlar
-    # permission_classes = [IsAdminUser]  # Faqat adminlar uchun
-    # permission_classes = [IsAuthenticatedOrReadOnly]  # Mehmonlarga faqat ko'rish, ro'yxatdan o'tganlarga to'liq huquq
+    permission_classes = [AllowAny]  # Hamma ko'ra oladi
     filter_backends = [SearchFilter, OrderingFilter]
-    search_fields = ["title", "owner"]  # ?search=...
-    ordering_fields = ["price"]         # ?ordering=...
+    search_fields = ["name"]            # ?search=...
+    ordering_fields = ["price"]         # ?ordering=price yoki ?ordering=-price
 
     def get_queryset(self):
         dishes = super().get_queryset()
+
         category = self.request.query_params.get("category")
         if category:
-            dishes = models.Dish.objects.filter(category=category)
+            dishes = dishes.filter(Category=category)
 
         min_price = self.request.query_params.get("min_price")
         if min_price:
-            dishes = models.Dish.objects.filter(price__gte=min_price)
+            dishes = dishes.filter(price__gte=min_price)
 
         max_price = self.request.query_params.get("max_price")
         if max_price:
-            dishes = models.Dish.objects.filter(price__lte=max_price)
+            dishes = dishes.filter(price__lte=max_price)
 
         return dishes
 
 class Dish_RetrieveAPIView(RetrieveAPIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [AllowAny]
     queryset = models.Dish.objects.all()
     serializer_class = serializers.DishSerializer
     lookup_field = "pk"
@@ -451,26 +447,23 @@ class CardListCreateView(generics.ListCreateAPIView):
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
 
-from drf_spectacular.utils import extend_schema
 class CardTopupView(APIView):
-    serializer_class = serializers.CardTopupSerializer
     permission_classes = [IsAuthenticated]
 
-    @extend_schema(
-        request=serializers.CardSerializer,
-        responses={200: serializers.CardSerializer},
-    )
     def post(self, request, pk):
         card = get_object_or_404(Card, pk=pk, user=request.user)
-        
-        serializer = self.serializer_class(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        amount = serializer.validated_data["amount"]
+        amount = request.data.get("amount", 0)
+
+        if amount <= 0:
+            
+            return Response(
+                {"error": "Summa 0 dan katta bo'lsin."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
 
         card.balance += amount
         card.save()
         return Response({"balance": card.balance})
-
 
 class AdminDishListCreateView(generics.ListCreateAPIView):
     queryset = Dish.objects.all().order_by("-id")
@@ -506,12 +499,12 @@ class AdminOrderStatusUpdateView(generics.UpdateAPIView):
     serializer_class = serializers.AdminOrderStatusUpdateSerializer
     permission_classes = [IsRestaurantAdmin]
 
-    FINAL_STATUSES = {"cancelled", "delivered"}
+    FINAL_STATUSES = {"bekor_qilindi"}
 
     def put(self, request, *args, **kwargs):
         order = self.get_object()
 
-        if current_status in self.FINAL_STATUSES:
+        if order.status in self.FINAL_STATUSES:
             return Response(
                 {
                     "detail": f"'{order.status}' holatidagi buyurtmani o'zgartirib bo'lmaydi."
@@ -520,7 +513,10 @@ class AdminOrderStatusUpdateView(generics.UpdateAPIView):
             )
 
         serializer = self.get_serializer(order, data=request.data)
-        serializer.is_valid()
+        serializer.is_valid(raise_exception=True)
         serializer.save()
 
         return Response(serializers.AdminOrderSerializer(order).data, status=status.HTTP_200_OK)
+
+    def patch(self, request, *args, **kwargs):
+        return self.put(request, *args, **kwargs)

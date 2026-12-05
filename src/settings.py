@@ -36,6 +36,20 @@ CSRF_TRUSTED_ORIGINS = [
     'https://api-restaur.up.railway.app'
 ]
 
+# CORS: frontend (React) shu manzillardan so'rov yuborishi mumkin
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:4173",
+    "http://127.0.0.1:4173",
+]
+
+# Vercel / Netlify manzilini Railway Variables'ga FRONTEND_URL nomi bilan qo'ying
+# Masalan: https://lazzat.vercel.app  (oxirida / bo'lmasin)
+_frontend_url = os.getenv("FRONTEND_URL")
+if _frontend_url:
+    CORS_ALLOWED_ORIGINS += [u.strip() for u in _frontend_url.split(",") if u.strip()]
+
 # Application definition
 
 INSTALLED_APPS = [
