@@ -89,6 +89,8 @@ class OrderSerializer(serializers.ModelSerializer):
         model = Order
         fields = ["id", "user", "total_price", "status", "is_paid", "created_at", "items"]
 
+class CardTopupSerializer(serializers.Serializer):
+    amount = serializers.DecimalField(max_digits=12, decimal_places=2, min_value=1)
 
 class CardSerializer(serializers.ModelSerializer):
     masked_number = serializers.SerializerMethodField()
@@ -97,7 +99,7 @@ class CardSerializer(serializers.ModelSerializer):
         model = models.Card
         fields = ["id", "number", "masked_number", "balance"]
 
-    def get_masked_number(self, obj):
+    def get_masked_number(self, obj) -> str:
         return f"**** **** **** {obj.number[-4:]}"
 
 class AdminDishSerializer(serializers.ModelSerializer):

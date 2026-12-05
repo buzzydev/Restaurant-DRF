@@ -451,23 +451,26 @@ class CardListCreateView(generics.ListCreateAPIView):
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
 
+from drf_spectacular.utils import extend_schema
 class CardTopupView(APIView):
+    serializer_class = serializers.CardTopupSerializer
     permission_classes = [IsAuthenticated]
 
+    @extend_schema(
+        request=serializers.CardSerializer,
+        responses={200: serializers.CardSerializer},
+    )
     def post(self, request, pk):
         card = get_object_or_404(Card, pk=pk, user=request.user)
-        amount = request.data.get("amount", 0)
-
-        if amount <= 0:
-            
-            return Response(
-                {"error": "Summa 0 dan katta bo'lsin."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
+        
+        serializer = self.serializer_class(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        amount = serializer.validated_data["amount"]
 
         card.balance += amount
         card.save()
         return Response({"balance": card.balance})
+
 
 class AdminDishListCreateView(generics.ListCreateAPIView):
     queryset = Dish.objects.all().order_by("-id")
