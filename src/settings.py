@@ -38,9 +38,9 @@ CSRF_TRUSTED_ORIGINS = [
 
 # CORS: frontend (React) shu manzillardan so'rov yuborishi mumkin
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-    "http://localhost:4173",
+    "https://restaurant-frontend-two-rose.vercel.app",
+    "http://restaurant-frontend-two-rose.vercel.app",
+    "wwww.restaurant-frontend-two-rose.vercel.app",
     "http://127.0.0.1:4173",
 ]
 
