@@ -88,16 +88,31 @@ class Category(models.Model):
 
     def __str__(self):
         return self.name
-    
-class Dish(models.Model):
-    name = models.CharField(max_length=120)
-    price = models.IntegerField()
-    Category = models.ForeignKey(Category, on_delete=models.CASCADE)
+class Image(models.Model):
+    image = models.ImageField(upload_to='dishes/')
 
     def __str__(self):
+        return str(self.image)
+
+
+class Dish(models.Model):
+    name = models.CharField(max_length=120)
+    price = models.PositiveIntegerField()
+
+    category = models.ForeignKey(
+        Category,
+        on_delete=models.CASCADE,
+        related_name='dishes'
+    )
+
+    image = models.ForeignKey(
+        Image,
+        on_delete=models.CASCADE,
+        related_name='dishes'
+    )
+    
+    def __str__(self):
         return self.name
-
-
 class Order(models.Model):
     STATUS_CHOICES = [
         ("yangi", "Yangi"),

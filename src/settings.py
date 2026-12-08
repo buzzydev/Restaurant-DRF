@@ -30,27 +30,32 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ['api-restaur.up.railway.app', 'www.api-restaur.up.railway.app']
-
-CSRF_TRUSTED_ORIGINS = [
-    'https://api-restaur.up.railway.app'
+ALLOWED_HOSTS = [
+    'api-restaur.up.railway.app',
+    'www.api-restaur.up.railway.app',
 ]
 
-# CORS: frontend (React) shu manzillardan so'rov yuborishi mumkin
+CSRF_TRUSTED_ORIGINS = [
+    'https://api-restaur.up.railway.app',
+    'https://restaurant-frontend-two-rose.vercel.app',
+]
+
+# CORS
 CORS_ALLOWED_ORIGINS = [
     "https://restaurant-frontend-two-rose.vercel.app",
-    "http://restaurant-frontend-two-rose.vercel.app",
-    "wwww.restaurant-frontend-two-rose.vercel.app",
+    "http://localhost:4173",
     "http://127.0.0.1:4173",
 ]
 
-# Vercel / Netlify manzilini Railway Variables'ga FRONTEND_URL nomi bilan qo'ying
-# Masalan: https://lazzat.vercel.app  (oxirida / bo'lmasin)
+# FRONTEND URL
 _frontend_url = os.getenv("FRONTEND_URL")
-if _frontend_url:
-    CORS_ALLOWED_ORIGINS += [u.strip() for u in _frontend_url.split(",") if u.strip()]
 
-# Application definition
+if _frontend_url:
+    CORS_ALLOWED_ORIGINS += [
+        u.strip()
+        for u in _frontend_url.split(",")
+        if u.strip()
+    ]
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -190,3 +195,6 @@ EMAIL_HOST_PASSWORD=os.getenv("EMAIL_HOST_PASSWORD")
 EMAIL_HOST=os.getenv("EMAIL_HOST")
 EMAIL_PORT=587
 EMAIL_USE_TLS=True
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
