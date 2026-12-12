@@ -106,6 +106,11 @@ class AdminDishSerializer(serializers.ModelSerializer):
         model = Dish
         fields = "__all__"
 
+class AdminCategorySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = models.Category
+        fields = "__all__"
+
 class AdminOrderSerializer(serializers.ModelSerializer):
     class Meta:
         model = Order
@@ -116,3 +121,9 @@ class AdminOrderStatusUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = Order
         fields = ["status"]
+
+class ImageSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = models.Image
+        fields = ["image"]

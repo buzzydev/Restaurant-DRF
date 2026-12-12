@@ -23,4 +23,5 @@ urlpatterns = [
     path("admin/dishes/<int:pk>/", views.AdminDishDetailView.as_view()),
     path("admin/orders/", views.AdminOrderListView.as_view()),
     path("admin/orders/<int:pk>/status/", views.AdminOrderStatusUpdateView.as_view()),
+    path("admin/categorys/", views.AdminCategoryListCreateView.as_view()),
 ]

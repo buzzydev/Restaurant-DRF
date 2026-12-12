@@ -28,11 +28,13 @@ AUTH_USER_MODEL = "restaurant.User"
 SECRET_KEY = os.getenv("SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = [
     'api-restaur.up.railway.app',
     'www.api-restaur.up.railway.app',
+    "127.0.0.1",
+
 ]
 
 CSRF_TRUSTED_ORIGINS = [
@@ -44,7 +46,9 @@ CSRF_TRUSTED_ORIGINS = [
 CORS_ALLOWED_ORIGINS = [
     "https://restaurant-frontend-two-rose.vercel.app",
     "http://localhost:4173",
-    "http://127.0.0.1:4173",
+    "http://127.0.0.1:8000",
+    "http://localhost:5173",
+    
 ]
 
 # FRONTEND URL
