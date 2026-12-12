@@ -111,6 +111,11 @@ class AdminCategorySerializer(serializers.ModelSerializer):
         model = models.Category
         fields = "__all__"
 
+class AdminImageSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = models.Image
+        fields = "__all__"
+
 class AdminOrderSerializer(serializers.ModelSerializer):
     class Meta:
         model = Order
