@@ -114,12 +114,32 @@ WSGI_APPLICATION = 'src.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+# DATABASE_URL bo'lsa (Neon / Railway) PostgreSQL ishlatiladi,
+# bo'lmasa lokalda db.sqlite3 ishlatiladi.
+import dj_database_url
+
+_database_url = os.getenv("DATABASE_URL")
+
+if _database_url:
+    DATABASES = {
+        'default': dj_database_url.parse(
+            _database_url,
+            conn_max_age=600,
+            conn_health_checks=True,
+            ssl_require=("localhost" not in _database_url
+                         and "127.0.0.1" not in _database_url),
+        )
     }
-}
+    # Neon'ning "-pooler" (pgbouncer) manzili uchun kerak
+    if "-pooler" in _database_url:
+        DATABASES['default']['DISABLE_SERVER_SIDE_CURSORS'] = True
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
 
 
 # Password validation
