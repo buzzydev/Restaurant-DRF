@@ -109,7 +109,7 @@ class AdminDishSerializer(serializers.ModelSerializer):
 class AdminCategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = models.Category
-        fields = "__all__"
+        fields = "name"
 
 class AdminImageSerializer(serializers.ModelSerializer):
     class Meta:
