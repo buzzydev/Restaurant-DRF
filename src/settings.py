@@ -32,15 +32,13 @@ DEBUG = os.getenv("DEBUG")
 
 
 ALLOWED_HOSTS = [
-    'api-restaur.up.railway.app',
-    'www.api-restaur.up.railway.app',
     "127.0.0.1",
     "restaurant-drf.up.railway.app",
 
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://railway.app",
+    "https://restaurant-drf.up.railway.app",
     "https://restoran-drf-frontend.vercel.app",
     "https://restaurant-frontend-two-rose.vercel.app",
     "https://restaurant-frontend-two-rose.vercel",
