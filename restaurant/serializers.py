@@ -121,7 +121,7 @@ class AdminDishSerializer(serializers.ModelSerializer):
 class AdminCategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = models.Category
-        fields = ["name"]
+        fields = ["id", "name"]
 
 
 class AdminImageSerializer(serializers.ModelSerializer):
