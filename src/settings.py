@@ -39,30 +39,30 @@ ALLOWED_HOSTS = [
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    'https://api-restaur.up.railway.app',
-    'https://restoran-drf-frontend.vercel.app',
-    'https://restaurant-frontend-two-rose.vercel.app',
+    "https://railway.app",
+    "https://restoran-drf-frontend.vercel.app",
+    "https://restaurant-frontend-two-rose.vercel.app",
+    "https://restaurant-frontend-two-rose.vercel",
 ]
 
 # CORS
 CORS_ALLOWED_ORIGINS = [
     "https://restaurant-frontend-two-rose.vercel.app",
+    "https://restaurant-frontend-two-rose.vercel",
     "https://restoran-drf-frontend.vercel.app",
     "http://localhost:4173",
     "http://127.0.0.1:8000",
     "http://localhost:5173",
-    
 ]
 
 # FRONTEND URL
 _frontend_url = os.getenv("FRONTEND_URL")
-
 if _frontend_url:
     CORS_ALLOWED_ORIGINS += [
-        u.strip()
-        for u in _frontend_url.split(",")
-        if u.strip()
+        u.strip().rstrip("/") for u in _frontend_url.split(",") if u.strip()
     ]
+CORS_ALLOWED_ORIGINS = list(dict.fromkeys(CORS_ALLOWED_ORIGINS))
+
 
 INSTALLED_APPS = [
     'django.contrib.admin',
