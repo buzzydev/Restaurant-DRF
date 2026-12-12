@@ -466,12 +466,12 @@ class CardTopupView(APIView):
         return Response({"balance": card.balance})
 
 class AdminCategoryListCreateView(generics.ListCreateAPIView):
-    queryset = models.Category.objects.all().order_by("-id")
+    queryset = models.Category.objects.all()
     serializer_class = serializers.AdminCategorySerializer
     permission_classes = [IsRestaurantAdmin]
 
 class AdminImageListCreateView(generics.ListCreateAPIView):
-    queryset = models.Category.objects.all().order_by("-id")
+    queryset = models.Image.objects.all().order_by("-id")
     serializer_class = serializers.AdminImageSerializer
     permission_classes = [IsRestaurantAdmin]
 
