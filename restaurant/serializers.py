@@ -131,4 +131,4 @@ class ImageSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = models.Image
-        fields = "__all__"
+        fields = "image"
