@@ -34,7 +34,7 @@ ALLOWED_HOSTS = [
     'api-restaur.up.railway.app',
     'www.api-restaur.up.railway.app',
     "127.0.0.1",
-    "https://restaurant-drf.up.railway.app",
+    "restaurant-drf.up.railway.app",
 
 ]
 
