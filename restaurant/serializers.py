@@ -1,15 +1,20 @@
 from rest_framework import serializers
 from . import models
 from .models import User, Order, OrderItem, Dish
-from decimal import Decimal
+
 
 class RegisterSerializer(serializers.ModelSerializer):
-    confirm_password = serializers.CharField()
+    password = serializers.CharField(write_only=True)
+    confirm_password = serializers.CharField(write_only=True)
 
     class Meta:
         model = User
         fields = [
-            'username', 'email', "full_name", 'password', 'confirm_password'
+            "username",
+            "email",
+            "full_name",
+            "password",
+            "confirm_password",
         ]
 
     def validate_username(self, value):
@@ -17,31 +22,33 @@ class RegisterSerializer(serializers.ModelSerializer):
         uzunligi = len(value)
         if check:
             raise serializers.ValidationError(
-                detail='Username allaqachon band!'
+                detail="Username allaqachon band!"
             )
         elif uzunligi < 5:
             raise serializers.ValidationError(
-                detail='Username 5 ta harfdan kam bo`lmasligi lozim'
+                detail="Username 5 ta harfdan kam bo`lmasligi lozim"
             )
-
         return value
 
     def validate_email(self, value):
         check = User.objects.filter(email=value).first()
         if check:
             raise serializers.ValidationError(
-                detail='Email allaqachon ishlatilgan'
+                detail="Email allaqachon ishlatilgan"
             )
         return value
 
     def validate(self, data):
-        if data.get('password') != data.get('confirm_password'):
-            raise serializers.ValidationError({'confirm_password': 'Parollar mos emas'})
+        if data.get("password") != data.get("confirm_password"):
+            raise serializers.ValidationError(
+                {"confirm_password": "Parollar mos emas"}
+            )
         return data
 
     def create(self, validated_data):
-        validated_data.pop('confirm_password')
+        validated_data.pop("confirm_password")
         return User.objects.create_user(**validated_data)
+
 
 class VerifyOTPSerializer(serializers.Serializer):
     email = serializers.EmailField()
@@ -56,24 +63,19 @@ class MeSerializer(serializers.ModelSerializer):
         model = User
         fields = ("id", "username", "email", "full_name", "is_staff")
         read_only_fields = ("id", "is_staff")
-"""
-    {
-    "title": "",
-    "description": "",
-    "author": "",
-    "page": 0
-    }
-"""
+
 
 class CategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = models.Category
-        fields = ['id', 'name']
+        fields = ["id", "name"]
+
 
 class DishSerializer(serializers.ModelSerializer):
     class Meta:
         model = models.Dish
         fields = "__all__"
+
 
 class OrderItemSerializer(serializers.ModelSerializer):
     dish_name = serializers.CharField(read_only=True)
@@ -84,11 +86,19 @@ class OrderItemSerializer(serializers.ModelSerializer):
 
 
 class OrderSerializer(serializers.ModelSerializer):
-    items = OrderItemSerializer(many=True)
+    items = OrderItemSerializer(many=True, read_only=True)
 
     class Meta:
         model = Order
-        fields = ["id", "user", "total_price", "status", "is_paid", "created_at", "items"]
+        fields = [
+            "id",
+            "user",
+            "total_price",
+            "status",
+            "is_paid",
+            "created_at",
+            "items",
+        ]
 
 
 class CardSerializer(serializers.ModelSerializer):
@@ -101,20 +111,24 @@ class CardSerializer(serializers.ModelSerializer):
     def get_masked_number(self, obj):
         return f"**** **** **** {obj.number[-4:]}"
 
+
 class AdminDishSerializer(serializers.ModelSerializer):
     class Meta:
         model = Dish
         fields = "__all__"
 
+
 class AdminCategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = models.Category
-        fields = "name"
+        fields = ["name"]
+
 
 class AdminImageSerializer(serializers.ModelSerializer):
     class Meta:
         model = models.Image
-        fields = "image"
+        fields = ["image"]
+
 
 class AdminOrderSerializer(serializers.ModelSerializer):
     class Meta:
@@ -127,8 +141,8 @@ class AdminOrderStatusUpdateSerializer(serializers.ModelSerializer):
         model = Order
         fields = ["status"]
 
-class ImageSerializer(serializers.ModelSerializer):
 
+class ImageSerializer(serializers.ModelSerializer):
     class Meta:
         model = models.Image
-        fields = "image"
+        fields = ["image"]
