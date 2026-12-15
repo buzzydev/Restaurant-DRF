@@ -42,14 +42,12 @@ ALLOWED_HOSTS = [
 CSRF_TRUSTED_ORIGINS = [
     "https://railway.app",
     "https://restoran-drf-frontend.vercel.app",
-    "https://restaurant-frontend-two-rose.vercel.app",
-    "https://restaurant-frontend-two-rose.vercel",
+    "https://restaurant-frontend-nine-eta.vercel.app",
 ]
 
 # CORS
 CORS_ALLOWED_ORIGINS = [
-    "https://restaurant-frontend-two-rose.vercel.app",
-    "https://restaurant-frontend-two-rose.vercel",
+    "https://restaurant-frontend-nine-eta.vercel.app",
     "https://restoran-drf-frontend.vercel.app",
     "http://localhost:4173",
     "http://127.0.0.1:8000",
@@ -57,7 +55,9 @@ CORS_ALLOWED_ORIGINS = [
 ]
 
 # FRONTEND URL
-_frontend_url = os.getenv("FRONTEND_URL")
+# _frontend_url = os.getenv("FRONTEND_URL")
+_frontend_url = ("restaurant-frontend-nine-eta.vercel.app", "restoran-drf-frontend.vercel.app")
+
 if _frontend_url:
     CORS_ALLOWED_ORIGINS += [
         u.strip().rstrip("/") for u in _frontend_url.split(",") if u.strip()
