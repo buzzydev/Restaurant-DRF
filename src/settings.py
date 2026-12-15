@@ -53,8 +53,7 @@ CORS_ALLOWED_ORIGINS = [
 ]
 
 # FRONTEND URL
-# _frontend_url = os.getenv("FRONTEND_URL")
-_frontend_url = ("restaurant-frontend-nine-eta.vercel.app", "restoran-drf-frontend.vercel.app")
+_frontend_url = os.getenv("FRONTEND_URL")
 
 if _frontend_url:
     CORS_ALLOWED_ORIGINS += [
